@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Jobs{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-header">
+        <h5>Navigation</h5>
+      </div>
+      <div class="list-group list-group-flush">
+        <a href="/admin/dashboard" class="list-group-item list-group-item-action">Dashboard</a>
+        <a href="/admin/manage-users" class="list-group-item list-group-item-action">Manage Users</a>
+        <a href="/admin/manage-jobs" class="list-group-item list-group-item-action active">Manage Jobs</a>
+        <a href="/admin/reports" class="list-group-item list-group-item-action">Reports</a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-9">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3>Manage Jobs</h3>
+      <div>
+        <select class="form-select d-inline-block w-auto">
+          <option>All Jobs</option>
+          <option>Active</option>
+          <option>Inactive</option>
+        </select>
+      </div>
+    </div>
+    
+    {% if jobs %}
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Job ID</th>
+              <th>Title</th>
+              <th>Company</th>
+              <th>Posted By</th>
+              <th>Posted On</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for job in jobs %}
+              <tr>
+                <td>{{ job.id }}</td>
+                <td>{{ job.title }}</td>
+                <td>{{ job.company_name }}</td>
+                <td>{{ job.posted_by }}</td>
+                <td>{{ job.created_at }}</td>
+                <td>
+                  <span class="badge bg-{% if job.status == 'active' %}success{% else %}secondary{% endif %}">
+                    {{ job.status|title }}
+                  </span>
+                </td>
+                <td>
+                  <a href="/job/{{ job.id }}" class="btn btn-sm btn-outline-primary">View</a>
+                  {% if job.status == 'active' %}
+                    <a href="/admin/job/{{ job.id }}/deactivate" class="btn btn-sm btn-outline-warning">Deactivate</a>
+                  {% else %}
+                    <a href="/admin/job/{{ job.id }}/activate" class="btn btn-sm btn-outline-success">Activate</a>
+                  {% endif %}
+                  <a href="/admin/job/{{ job.id }}/delete" class="btn btn-sm btn-outline-danger" 
+                     onclick="return confirm('Are you sure you want to delete this job?')">Delete</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="alert alert-info">
+        No jobs found.
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

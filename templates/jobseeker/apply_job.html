@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Apply for Job{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header">
+        <h3>Apply for {{ job.title }}</h3>
+        <p class="mb-0">{{ job.company_name }}</p>
+      </div>
+      <div class="card-body">
+        <form method="POST" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label for="resume" class="form-label">Resume (PDF)</label>
+            <input type="file" class="form-control" id="resume" name="resume" accept=".pdf" required>
+            <div class="form-text">Upload your resume in PDF format.</div>
+          </div>
+          
+          <div class="mb-3">
+            <label for="cover_letter" class="form-label">Cover Letter</label>
+            <textarea class="form-control" id="cover_letter" name="cover_letter" rows="5" placeholder="Why are you interested in this position?"></textarea>
+          </div>
+          
+          <div class="mb-3">
+            <label for="first_name" class="form-label">First Name</label>
+            <input type="text" class="form-control" id="first_name" name="first_name" value="{{ current_user.first_name }}" required>
+          </div>
+          
+          <div class="mb-3">
+            <label for="last_name" class="form-label">Last Name</label>
+            <input type="text" class="form-control" id="last_name" name="last_name" value="{{ current_user.last_name }}" required>
+          </div>
+          
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" name="email" value="{{ current_user.email }}" required>
+          </div>
+          
+          <div class="mb-3">
+            <label for="phone" class="form-label">Phone</label>
+            <input type="tel" class="form-control" id="phone" name="phone" placeholder="(123) 456-7890">
+          </div>
+          
+          <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+            <a href="/jobs" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Submit Application</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

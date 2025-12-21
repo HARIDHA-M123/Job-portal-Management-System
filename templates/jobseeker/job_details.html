@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Job Details{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="card-title">{{ job.title }}</h2>
+        <h4 class="card-subtitle mb-2 text-muted">{{ job.company_name }}</h4>
+        
+        <div class="mb-3">
+          <span class="badge bg-primary">{{ job.job_type.replace('_', ' ').title() }}</span>
+          <span class="badge bg-success">${{ "{:,.2f}".format(job.salary) if job.salary else 'Negotiable' }}</span>
+          <span class="badge bg-info">{{ job.experience_level }}</span>
+          <span class="badge bg-warning text-dark">{{ job.location }}</span>
+        </div>
+        
+        <h5>Description</h5>
+        <p class="card-text">{{ job.description }}</p>
+        
+        <h5>Requirements</h5>
+        <p class="card-text">{{ job.requirements }}</p>
+        
+        <h5>Skills Required</h5>
+        <p class="card-text">{{ job.skills_required }}</p>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5>Apply for this position</h5>
+        {% if current_user and current_user.role == 'job_seeker' %}
+          <a href="/job/{{ job.id }}/apply" class="btn btn-primary w-100">Apply Now</a>
+        {% elif current_user %}
+          <div class="alert alert-info">
+            You need to be logged in as a job seeker to apply for jobs.
+          </div>
+        {% else %}
+          <div class="alert alert-info">
+            Please <a href="/login">login</a> or <a href="/register">register</a> as a job seeker to apply.
+          </div>
+        {% endif %}
+      </div>
+    </div>
+    
+    <div class="card mt-3">
+      <div class="card-body">
+        <h5>Job Overview</h5>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">
+            <strong>Posted:</strong> {{ job.created_at }}
+          </li>
+          <li class="list-group-item">
+            <strong>Location:</strong> {{ job.location }}
+          </li>
+          <li class="list-group-item">
+            <strong>Experience:</strong> {{ job.experience_level }}
+          </li>
+          <li class="list-group-item">
+            <strong>Job Type:</strong> {{ job.job_type.replace('_', ' ').title() }}
+          </li>
+          <li class="list-group-item">
+            <strong>Salary:</strong> ${{ "{:,.2f}".format(job.salary) if job.salary else 'Negotiable' }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

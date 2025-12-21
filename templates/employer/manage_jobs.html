@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Jobs{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-header">
+        <h5>Navigation</h5>
+      </div>
+      <div class="list-group list-group-flush">
+        <a href="/employer/dashboard" class="list-group-item list-group-item-action">Dashboard</a>
+        <a href="/employer/post-job" class="list-group-item list-group-item-action">Post a Job</a>
+        <a href="/employer/manage-jobs" class="list-group-item list-group-item-action active">Manage Jobs</a>
+        <a href="/employer/view-applicants" class="list-group-item list-group-item-action">View Applicants</a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-9">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3>Manage Jobs</h3>
+      <a href="/employer/post-job" class="btn btn-primary">Post New Job</a>
+    </div>
+    
+    {% if jobs %}
+      <div class="row">
+        {% for job in jobs %}
+          <div class="col-md-12 mb-3">
+            <div class="card">
+              <div class="card-body">
+                <div class="d-flex justify-content-between">
+                  <div>
+                    <h5 class="card-title">{{ job.title }}</h5>
+                    <p class="card-text">{{ job.description[:100] }}{% if job.description|length > 100 %}...{% endif %}</p>
+                  </div>
+                  <div class="text-end">
+                    <span class="badge bg-primary">{{ job.job_type.replace('_', ' ').title() }}</span>
+                    <span class="badge bg-success">${{ "{:,.2f}".format(job.salary) if job.salary else 'Negotiable' }}</span>
+                  </div>
+                </div>
+                
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <div>
+                    <span class="badge bg-info">{{ job.applicant_count }} applicants</span>
+                    <span class="badge bg-secondary">{{ job.status|title }}</span>
+                  </div>
+                  <div>
+                    <a href="/job/{{ job.id }}" class="btn btn-sm btn-outline-primary">View Details</a>
+                    <a href="/employer/job/{{ job.id }}/edit" class="btn btn-sm btn-outline-secondary">Edit</a>
+                    <a href="/employer/job/{{ job.id }}/delete" class="btn btn-sm btn-outline-danger" 
+                       onclick="return confirm('Are you sure you want to delete this job?')">Delete</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="alert alert-info">
+        You haven't posted any jobs yet. <a href="/employer/post-job">Post your first job</a> to get started.
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

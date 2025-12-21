@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Post a Job{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-header">
+        <h5>Navigation</h5>
+      </div>
+      <div class="list-group list-group-flush">
+        <a href="/employer/dashboard" class="list-group-item list-group-item-action">Dashboard</a>
+        <a href="/employer/post-job" class="list-group-item list-group-item-action active">Post a Job</a>
+        <a href="/employer/manage-jobs" class="list-group-item list-group-item-action">Manage Jobs</a>
+        <a href="/employer/view-applicants" class="list-group-item list-group-item-action">View Applicants</a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-9">
+    <div class="card">
+      <div class="card-header">
+        <h3>Post a New Job</h3>
+      </div>
+      <div class="card-body">
+        <form method="POST">
+          <div class="mb-3">
+            <label for="title" class="form-label">Job Title</label>
+            <input type="text" class="form-control" id="title" name="title" required>
+          </div>
+          
+          <div class="mb-3">
+            <label for="description" class="form-label">Job Description</label>
+            <textarea class="form-control" id="description" name="description" rows="5" required></textarea>
+          </div>
+          
+          <div class="mb-3">
+            <label for="requirements" class="form-label">Requirements</label>
+            <textarea class="form-control" id="requirements" name="requirements" rows="3"></textarea>
+          </div>
+          
+          <div class="mb-3">
+            <label for="skills_required" class="form-label">Skills Required</label>
+            <input type="text" class="form-control" id="skills_required" name="skills_required" placeholder="e.g., Python, JavaScript, SQL">
+          </div>
+          
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="experience_level" class="form-label">Experience Level</label>
+                <select class="form-select" id="experience_level" name="experience_level">
+                  <option value="">Select Experience Level</option>
+                  <option value="entry_level">Entry Level</option>
+                  <option value="mid_level">Mid Level</option>
+                  <option value="senior_level">Senior Level</option>
+                  <option value="executive">Executive</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="job_type" class="form-label">Job Type</label>
+                <select class="form-select" id="job_type" name="job_type">
+                  <option value="">Select Job Type</option>
+                  <option value="full_time">Full Time</option>
+                  <option value="part_time">Part Time</option>
+                  <option value="contract">Contract</option>
+                  <option value="internship">Internship</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="location" class="form-label">Location</label>
+                <input type="text" class="form-control" id="location" name="location" placeholder="e.g., New York, NY">
+              </div>
+            </div>
+            
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="salary" class="form-label">Salary (USD)</label>
+                <input type="number" class="form-control" id="salary" name="salary" placeholder="e.g., 75000">
+              </div>
+            </div>
+          </div>
+          
+          <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+            <a href="/employer/manage-jobs" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Post Job</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

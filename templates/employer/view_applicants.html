@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}View Applicants{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-header">
+        <h5>Navigation</h5>
+      </div>
+      <div class="list-group list-group-flush">
+        <a href="/employer/dashboard" class="list-group-item list-group-item-action">Dashboard</a>
+        <a href="/employer/post-job" class="list-group-item list-group-item-action">Post a Job</a>
+        <a href="/employer/manage-jobs" class="list-group-item list-group-item-action">Manage Jobs</a>
+        <a href="/employer/view-applicants" class="list-group-item list-group-item-action active">View Applicants</a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-9">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3>View Applicants</h3>
+      <div>
+        <select class="form-select d-inline-block w-auto">
+          <option>All Jobs</option>
+          {% for job in jobs %}
+            <option>{{ job.title }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    
+    {% if applications %}
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Applicant Name</th>
+              <th>Job Title</th>
+              <th>Date Applied</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for application in applications %}
+              <tr>
+                <td>{{ application.applicant_name }}</td>
+                <td>{{ application.job_title }}</td>
+                <td>{{ application.applied_at }}</td>
+                <td>
+                  <select class="form-select form-select-sm status-select" data-application-id="{{ application.id }}">
+                    <option value="applied" {% if application.status == 'applied' %}selected{% endif %}>Applied</option>
+                    <option value="shortlisted" {% if application.status == 'shortlisted' %}selected{% endif %}>Shortlisted</option>
+                    <option value="interview_scheduled" {% if application.status == 'interview_scheduled' %}selected{% endif %}>Interview Scheduled</option>
+                    <option value="rejected" {% if application.status == 'rejected' %}selected{% endif %}>Rejected</option>
+                  </select>
+                </td>
+                <td>
+                  <a href="/application/{{ application.id }}" class="btn btn-sm btn-outline-primary">View Details</a>
+                  <a href="/resume/{{ application.resume_path }}" class="btn btn-sm btn-outline-secondary" target="_blank">Download Resume</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="alert alert-info">
+        No applications received yet.
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Handle status change
+    const statusSelects = document.querySelectorAll('.status-select');
+    statusSelects.forEach(select => {
+        select.addEventListener('change', function() {
+            const applicationId = this.getAttribute('data-application-id');
+            const newStatus = this.value;
+            
+            // In a real application, you would send an AJAX request to update the status
+            console.log(`Updating application ${applicationId} to status ${newStatus}`);
+            
+            // Show a success message
+            alert(`Application status updated to ${newStatus}`);
+        });
+    });
+});
+</script>
+{% endblock %}

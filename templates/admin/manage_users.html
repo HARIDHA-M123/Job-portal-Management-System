@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Users{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-header">
+        <h5>Navigation</h5>
+      </div>
+      <div class="list-group list-group-flush">
+        <a href="/admin/dashboard" class="list-group-item list-group-item-action">Dashboard</a>
+        <a href="/admin/manage-users" class="list-group-item list-group-item-action active">Manage Users</a>
+        <a href="/admin/manage-jobs" class="list-group-item list-group-item-action">Manage Jobs</a>
+        <a href="/admin/reports" class="list-group-item list-group-item-action">Reports</a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-9">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3>Manage Users</h3>
+      <div>
+        <select class="form-select d-inline-block w-auto">
+          <option>All Users</option>
+          <option>Job Seekers</option>
+          <option>Employers</option>
+        </select>
+      </div>
+    </div>
+    
+    {% if users %}
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>User ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Registered On</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for user in users %}
+              <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.first_name }} {{ user.last_name }}</td>
+                <td>{{ user.email }}</td>
+                <td>
+                  <span class="badge bg-{% if user.role == 'job_seeker' %}primary{% elif user.role == 'employer' %}success{% else %}secondary{% endif %}">
+                    {{ user.role.replace('_', ' ').title() }}
+                  </span>
+                </td>
+                <td>{{ user.created_at }}</td>
+                <td>
+                  <span class="badge bg-{% if user.status == 'active' %}success{% else %}secondary{% endif %}">
+                    {{ user.status|title }}
+                  </span>
+                </td>
+                <td>
+                  <a href="/admin/user/{{ user.id }}/view" class="btn btn-sm btn-outline-primary">View</a>
+                  {% if user.status == 'active' %}
+                    <a href="/admin/user/{{ user.id }}/deactivate" class="btn btn-sm btn-outline-warning">Deactivate</a>
+                  {% else %}
+                    <a href="/admin/user/{{ user.id }}/activate" class="btn btn-sm btn-outline-success">Activate</a>
+                  {% endif %}
+                  <a href="/admin/user/{{ user.id }}/delete" class="btn btn-sm btn-outline-danger" 
+                     onclick="return confirm('Are you sure you want to delete this user?')">Delete</a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="alert alert-info">
+        No users found.
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

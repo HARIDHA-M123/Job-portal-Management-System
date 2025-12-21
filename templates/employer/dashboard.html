@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Employer Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-header">
+        <h5>Navigation</h5>
+      </div>
+      <div class="list-group list-group-flush">
+        <a href="/employer/dashboard" class="list-group-item list-group-item-action active">Dashboard</a>
+        <a href="/employer/post-job" class="list-group-item list-group-item-action">Post a Job</a>
+        <a href="/employer/manage-jobs" class="list-group-item list-group-item-action">Manage Jobs</a>
+        <a href="/employer/view-applicants" class="list-group-item list-group-item-action">View Applicants</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-9">
+    <div class="card">
+      <div class="card-header">
+        <h3>Employer Dashboard</h3>
+      </div>
+      <div class="card-body">
+        <h5>Welcome, {{ current_user.first_name }} {{ current_user.last_name }}!</h5>
+        <p>This is your employer dashboard. From here you can:</p>
+        <ul>
+          <li>Post new job openings</li>
+          <li>Manage your existing job postings</li>
+          <li>Review applications from job seekers</li>
+          <li>Update your company information</li>
+        </ul>
+        <div class="row mt-4">
+          <div class="col-md-6">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">Post a Job</h5>
+                <p class="card-text">Create a new job opening for job seekers.</p>
+                <a href="/employer/post-job" class="btn btn-primary">Post Job</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">Manage Jobs</h5>
+                <p class="card-text">View and manage your active job postings.</p>
+                <a href="/employer/manage-jobs" class="btn btn-primary">Manage Jobs</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

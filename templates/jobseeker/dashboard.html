@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Job Seeker Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-header">
+        <h5>Navigation</h5>
+      </div>
+      <div class="list-group list-group-flush">
+        <a href="/jobseeker/dashboard" class="list-group-item list-group-item-action active">Dashboard</a>
+        <a href="/jobs" class="list-group-item list-group-item-action">View Jobs</a>
+        <a href="/jobseeker/my-applications" class="list-group-item list-group-item-action">My Applications</a>
+        <a href="/jobseeker/profile" class="list-group-item list-group-item-action">My Profile</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-9">
+    <div class="card">
+      <div class="card-header">
+        <h3>Job Seeker Dashboard</h3>
+      </div>
+      <div class="card-body">
+        <h5>Welcome, {{ current_user.first_name }} {{ current_user.last_name }}!</h5>
+        <p>This is your job seeker dashboard. From here you can:</p>
+        <ul>
+          <li>Browse and search for jobs</li>
+          <li>Apply for jobs that match your skills</li>
+          <li>Track your job applications</li>
+          <li>Update your profile and resume</li>
+        </ul>
+        <div class="row mt-4">
+          <div class="col-md-6">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">Browse Jobs</h5>
+                <p class="card-text">Find jobs that match your skills and experience.</p>
+                <a href="/jobs" class="btn btn-primary">View Jobs</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">My Applications</h5>
+                <p class="card-text">Track the status of your job applications.</p>
+                <a href="/jobseeker/my-applications" class="btn btn-primary">View Applications</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

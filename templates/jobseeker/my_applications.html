@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}My Applications{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-header">
+        <h5>Navigation</h5>
+      </div>
+      <div class="list-group list-group-flush">
+        <a href="/jobseeker/dashboard" class="list-group-item list-group-item-action">Dashboard</a>
+        <a href="/jobs" class="list-group-item list-group-item-action">View Jobs</a>
+        <a href="/jobseeker/my-applications" class="list-group-item list-group-item-action active">My Applications</a>
+        <a href="/jobseeker/profile" class="list-group-item list-group-item-action">My Profile</a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-9">
+    <div class="card">
+      <div class="card-header">
+        <h3>My Job Applications</h3>
+      </div>
+      <div class="card-body">
+        {% if applications %}
+          <div class="table-responsive">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Job Title</th>
+                  <th>Company</th>
+                  <th>Date Applied</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for application in applications %}
+                  <tr>
+                    <td>{{ application.job_title }}</td>
+                    <td>{{ application.company_name }}</td>
+                    <td>{{ application.applied_at }}</td>
+                    <td>
+                      {% if application.status == 'applied' %}
+                        <span class="badge bg-secondary">Applied</span>
+                      {% elif application.status == 'shortlisted' %}
+                        <span class="badge bg-primary">Shortlisted</span>
+                      {% elif application.status == 'interview_scheduled' %}
+                        <span class="badge bg-warning text-dark">Interview Scheduled</span>
+                      {% elif application.status == 'rejected' %}
+                        <span class="badge bg-danger">Rejected</span>
+                      {% endif %}
+                    </td>
+                    <td>
+                      <a href="/application/{{ application.id }}" class="btn btn-sm btn-outline-primary">View Details</a>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="alert alert-info">
+            You haven't applied for any jobs yet. <a href="/jobs">Browse jobs</a> to get started.
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

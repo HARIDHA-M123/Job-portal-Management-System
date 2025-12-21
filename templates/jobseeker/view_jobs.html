@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Available Jobs{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-3">
+    <div class="card">
+      <div class="card-header">
+        <h5>Filters</h5>
+      </div>
+      <div class="card-body">
+        <form>
+          <div class="mb-3">
+            <label for="search" class="form-label">Search</label>
+            <input type="text" class="form-control" id="search" placeholder="Job title, skills, etc.">
+          </div>
+          <div class="mb-3">
+            <label for="location" class="form-label">Location</label>
+            <input type="text" class="form-control" id="location" placeholder="City, state, etc.">
+          </div>
+          <div class="mb-3">
+            <label for="job_type" class="form-label">Job Type</label>
+            <select class="form-select" id="job_type">
+              <option selected>All Types</option>
+              <option value="full_time">Full Time</option>
+              <option value="part_time">Part Time</option>
+              <option value="contract">Contract</option>
+              <option value="internship">Internship</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Filter</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-9">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3>Available Jobs</h3>
+      <span class="badge bg-secondary">{{ jobs|length }} jobs found</span>
+    </div>
+    
+    {% if jobs %}
+      {% for job in jobs %}
+        <div class="card mb-3">
+          <div class="card-body">
+            <div class="d-flex justify-content-between">
+              <h5 class="card-title">{{ job.title }}</h5>
+              <span class="badge bg-primary">{{ job.job_type.replace('_', ' ').title() }}</span>
+            </div>
+            <h6 class="card-subtitle mb-2 text-muted">{{ job.company_name }}</h6>
+            <p class="card-text">{{ job.description[:200] }}{% if job.description|length > 200 %}...{% endif %}</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <span class="badge bg-success">${{ "{:,.2f}".format(job.salary) if job.salary else 'Negotiable' }}</span>
+                <span class="badge bg-info">{{ job.experience_level }}</span>
+                <span class="badge bg-warning text-dark">{{ job.location }}</span>
+              </div>
+              <div>
+                <a href="/job/{{ job.id }}/apply" class="btn btn-primary">Apply Now</a>
+                <a href="/job/{{ job.id }}" class="btn btn-outline-primary">View Details</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="alert alert-info">
+        No jobs found matching your criteria.
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="jumbotron bg-primary text-white rounded-3 p-5 mb-4">
+  <div class="container">
+    <h1 class="display-4">Find Your Dream Job</h1>
+    <p class="lead">Connect with top employers and discover opportunities that match your skills and aspirations.</p>
+    <hr class="my-4">
+    <p>Join thousands of job seekers and employers who trust our platform.</p>
+    {% if not current_user.is_authenticated %}
+    <a class="btn btn-light btn-lg" href="/register" role="button">Get Started</a>
+    {% else %}
+    <a class="btn btn-light btn-lg" href="/jobs" role="button">Browse Jobs</a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">For Job Seekers</h5>
+        <p class="card-text">Create your profile, search jobs, and apply with just a few clicks.</p>
+        {% if not current_user.is_authenticated %}
+        <a href="/register" class="btn btn-primary">Register Now</a>
+        {% else %}
+        <a href="/jobs" class="btn btn-primary">Browse Jobs</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">For Employers</h5>
+        <p class="card-text">Post jobs, find talented candidates, and manage applications efficiently.</p>
+        {% if not current_user.is_authenticated %}
+        <a href="/register" class="btn btn-primary">Post a Job</a>
+        {% else %}
+        <a href="/employer/dashboard" class="btn btn-primary">Dashboard</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Easy to Use</h5>
+        <p class="card-text">Our intuitive platform makes job searching and hiring simple and efficient.</p>
+        <a href="#" class="btn btn-primary">Learn More</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
